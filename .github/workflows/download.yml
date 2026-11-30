@@ -1,0 +1,20 @@
+name: Download Confluent JARs
+on: [workflow_dispatch] # Allows you to run this manually
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create directory
+        run: mkdir confluent-jars
+        
+      - name: Download JARs
+        run: |
+          curl -fSL -o confluent-jars/kafka-schema-registry-client-7.5.0.jar "https://packages.confluent.io/maven/io/confluent/kafka-schema-registry-client/7.5.0/kafka-schema-registry-client-7.5.0.jar"
+          curl -fSL -o confluent-jars/common-utils-7.5.0.jar "https://packages.confluent.io/maven/io/confluent/common-utils/7.5.0/common-utils-7.5.0.jar"
+          
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: confluent-jars
+          path: confluent-jars/
